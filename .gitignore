@@ -1,2 +1,4 @@
 raw_codes/
 scripts/cf_cache.json
+scripts/.last_push_date
+scripts/auto_push.log
