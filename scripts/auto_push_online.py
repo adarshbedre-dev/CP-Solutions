@@ -2,7 +2,7 @@ import socket
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +41,7 @@ def main() -> int:
         if not in_window(now):
             return 0
 
-        today = now.strftime("%Y-%m-%d")
+        today = (now - timedelta(hours=3)).strftime("%Y-%m-%d")
         if STATE_FILE.exists() and STATE_FILE.read_text(encoding="utf-8").strip() == today:
             return 0
 
@@ -75,6 +75,7 @@ def main() -> int:
     if result.stderr:
         log(f"STDERR:\n{result.stderr.strip()}")
 
+    today = (datetime.now() - timedelta(hours=3)).strftime("%Y-%m-%d")
     if result.returncode == 0:
         STATE_FILE.write_text(today, encoding="utf-8")
         log(f"auto_push.py succeeded. Marked {today} as done.")
